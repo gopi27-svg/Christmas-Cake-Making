@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Cake Making Registration</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* BACKGROUND: Kept exactly as requested */
+            background: url('https://images.unsplash.com/photo-1544967082-d9d3f0266810?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5); 
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            background-color: rgba(255, 255, 255, 0.96);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            width: 100%;
+            max-width: 480px;
+            border-top: 6px solid #d42426;
+            z-index: 10;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-container img {
+            max-width: 160px;
+            height: auto;
+        }
+
+        h1 {
+            color: #d42426;
+            font-size: 24px;
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .event-details {
+            background-color: #fdf6f6;
+            border-left: 4px solid #2e7d32;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box; 
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #d42426;
+        }
+
+        .btn {
+            background-color: #d42426;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 25px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover { background-color: #b01c1e; }
+        .btn:disabled { background-color: #ccc; cursor: not-allowed; }
+
+        .hidden { display: none !important; }
+
+        .note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 10px;
+            text-align: center;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .warning-box {
+            text-align: center; 
+            color: #d42426; 
+            font-weight: bold; 
+            font-size: 13px; 
+            background: #fff0f0; 
+            padding: 10px; 
+            border-radius: 6px;
+            border: 1px dashed #d42426;
+        }
+
+        /* --- NEW CUSTOM POPUP STYLES --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            width: 85%;
+            max-width: 350px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border-top: 6px solid #2e7d32; /* Green top border indicating success */
+            animation: popIn 0.3s ease-out;
+        }
+
+        .success-icon {
+            color: #2e7d32;
+            font-size: 50px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .modal-title {
+            color: #2e7d32;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .modal-text {
+            color: #555;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .modal-btn {
+            background-color: #2e7d32;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- CUSTOM POPUP MODAL (Hidden by default) -->
+<div id="successModal" class="modal-overlay hidden">
+    <div class="modal-box">
+        <span class="success-icon">✓</span>
+        <div class="modal-title">Success!</div>
+        <div class="modal-text">Registration Submitted Successfully.<br>See you on the 19th!</div>
+        <button class="modal-btn" onclick="closeModal()">OK, Great!</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="logo-container">
+        <img src="https://i.postimg.cc/pTJQwfkV/USDC-Logo.png" alt="Company Logo">
+    </div>
+
+    <form id="cakeForm">
+        <!-- PAGE 1: Event Details -->
+        <div id="page1">
+            <h1>Christmas Cake Making 🎄🎂</h1>
+            <p style="text-align: center; color: #555; margin-top: -5px;">Registration Open</p>
+
+            <div class="event-details">
+                <p>Dear Team,<br><br>
+                We are excited to invite you to our Christmas Cake Making Activity, a fun-filled event to celebrate the festive season with creativity and teamwork! 🎄✨</p>
+                <p>
+                📅 <strong>Date:</strong> 19th December 2025<br>
+                🕒 <strong>Time:</strong> 3:30 PM to 5:30 PM<br>
+                📍 <strong>Venue:</strong> JP Nagar, Jain University
+                </p>
+                <p style="font-size: 13px; font-style: italic; color: #555;">
+                * All materials required for the activity will be provided at the venue.
+                </p>
+            </div>
+
+            <div class="warning-box">
+                ⚠️ Only the first 40 registrations will be considered!
+            </div>
+
+            <button type="button" class="btn" onclick="showPage2()">Register Now</button>
+        </div>
+
+        <!-- PAGE 2: Registration Fields -->
+        <div id="page2" class="hidden">
+            <h1>Enter Your Details</h1>
+
+            <label for="empCode">Employee Code</label>
+            <input type="text" id="empCode" name="employee_code" placeholder="e.g., USDC1234" required>
+
+            <label for="fullName">Employee Full Name</label>
+            <input type="text" id="fullName" name="full_name" placeholder="Emp Name" required>
+
+            <label for="email">Official Email ID</label>
+            <input type="email" id="email" name="email" placeholder="abc@usdcglobal.com" required>
+
+            <label for="department">Department</label>
+            <input type="text" id="department" name="department" placeholder="e.g., HR, IT, Finance" required>
+
+            <label for="location">Location</label>
+            <select id="location" name="location" required>
+                <option value="" disabled selected>Select your location</option>
+                <option value="JP Nagar">JP Nagar</option>
+                <option value="Jaya Nagar">Jaya Nagar</option>
+            </select>
+
+            <button type="submit" class="btn">Submit Registration</button>
+            <p class="note" onclick="showPage1()">Back to Event Details</p>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Your Web App URL
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbzZbq9qGt60pJ4GVEIPi3ljKchwCzNVqxkk425GYCFQkjfXUPoyYv53PUWIPz50y0w/exec';
+    
+    const form = document.forms['cakeForm'];
+    const successModal = document.getElementById('successModal');
+
+    function showPage2() {
+        document.getElementById('page1').classList.add('hidden');
+        document.getElementById('page2').classList.remove('hidden');
+    }
+
+    function showPage1() {
+        document.getElementById('page2').classList.add('hidden');
+        document.getElementById('page1').classList.remove('hidden');
+    }
+
+    function closeModal() {
+        successModal.classList.add('hidden');
+        // Reset form and go back to start
+        form.reset();
+        showPage1();
+    }
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        
+        // Button Loading State
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerText;
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Submitting...";
+
+        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => {
+                // HIDE Form Loading state
+                submitBtn.disabled = false;
+                submitBtn.innerText = originalText;
+
+                // SHOW Custom Success Modal
+                successModal.classList.remove('hidden');
+            })
+            .catch(error => {
+                alert("❌ Error! Please check your internet connection.");
+                console.error('Error!', error.message);
+                submitBtn.disabled = false;
+                submitBtn.innerText = originalText;
+            });
+    });
+</script>
+
+</body>
+</html>
